@@ -1,16 +1,15 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
-//
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// Emberfall Archive — entrypoint (Node 22, standard library only).
+// A roguelike deckbuilder: a lantern-keeper descends nine floors of a
+// flooded clockwork archive, drafting cards and relics between fights,
+// and ends at THE INDEX, a living book that has read every card you own.
+// The game itself is the static site in game/ (plain files, no network);
+// this program copies game/ and screenshots/ to the output directory and
+// writes dossier.json there with the vendored make.fun library, which is
+// the summary the judge reads. Screenshots are ordered by name, cover
+// first: cover, boss fight, map reward, end screen.
+// Local run: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// Play it locally with `node serve.ts`, then open http://localhost:8080.
+const ENTRY_NAME = 'Emberfall Archive';
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
@@ -39,10 +38,9 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 try {
-  writeFileSync(
-    join(out, 'dossier.json'),
-    buildDossier(out, caps),
-  );
+  const dossier = buildDossier(out, caps);
+  writeFileSync(join(out, 'dossier.json'), dossier);
+  console.log(`${ENTRY_NAME}: dossier.json written (${dossier.length} bytes)`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The

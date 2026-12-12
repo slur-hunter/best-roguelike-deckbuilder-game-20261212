@@ -1,6 +1,6 @@
 [
-  { "name": "1-cover.png", "query": "?seed=7", "note": "LIVE play-through: map click into first fight" },
-  { "name": "2-boss.png", "query": "?seed=7&shot=boss", "note": "staged" },
-  { "name": "3-map-reward.png", "query": "?seed=7&shot=reward", "note": "staged" },
-  { "name": "4-end.png", "query": "?seed=7&shot=end", "note": "staged" }
+  { "name": "1-cover.jpg", "query": "?seed=7", "note": "LIVE play-through: map click into first fight" },
+  { "name": "2-boss.jpg", "query": "?seed=7&shot=boss", "note": "staged" },
+  { "name": "3-map-reward.jpg", "query": "?seed=7&shot=reward", "note": "staged" },
+  { "name": "4-end.jpg", "query": "?seed=7&shot=end", "note": "staged" }
 ]

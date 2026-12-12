@@ -56,7 +56,7 @@ ck(!!room,'live: clicked first fight room ('+room+')');
 st=await state();
 ck(st.screen==='combat'&&st.enemies.length===2,'live: combat vs 2 enemies, hand='+st.hand);
 await sleep(500);
-await page.screenshot({path:'screenshots/1-cover.png'});
+await page.screenshot({path:'screenshots/1-cover.jpg',type:'jpeg',quality:86});
 if(!await pixelSmoke(page,'1-cover (live)')) fails++;
 ck(st.hand===5&&st.energy>=3,'live cover: hand of 5 + energy counter state');
 
@@ -98,10 +98,10 @@ await sleep(400);
 if(!await pixelSmoke(page,'live end')) fails++;
 
 // --- staged frames (labelled)
-for(const [shot,file] of [['boss','2-boss.png'],['reward','3-map-reward.png'],['end','4-end.png']]){
+for(const [shot,file] of [['boss','2-boss.jpg'],['reward','3-map-reward.jpg'],['end','4-end.jpg']]){
   await page.goto(`${BASE}/index.html?seed=7&shot=${shot}`);
   await sleep(450);
-  await page.screenshot({path:'screenshots/'+file});
+  await page.screenshot({path:'screenshots/'+file,type:'jpeg',quality:86});
   if(!await pixelSmoke(page,file+' (staged)')) fails++;
   const s2=await state();
   ck(s2.screen!==undefined,'staged '+shot+': screen='+s2.screen);

@@ -25,7 +25,7 @@ living book that has read every card you own.
   heal or upgrade (+3) at rests, collect relics. Death ends the run;
   the end screen is your receipt.
 
-Every number is big on purpose: no text under 30px, so the whole game
+Every number is big on purpose: no text under 44px, so the whole game
 reads at a glance — deck, hand, energy, intents, map.
 
 ## Run it
@@ -48,7 +48,7 @@ node serve.ts        # then open http://localhost:8080
 - `game/src/state.js` — one run: keeper, deck, relics, stats
 - `game/src/combat.js` — turns, energy, combos, rewards
 - `game/src/art.js` — original code-drawn art and icons
-- `game/src/hud.js` — top bar, chips, bars (no text under 30px)
+- `game/src/hud.js` — top bar, chips, bars (no text under 44px)
 - `game/src/render.js` — every screen, background → scene → HUD
 - `game/src/input.js` — mouse and keyboard
 - `game/src/audio.js` — WebAudio blips, no assets

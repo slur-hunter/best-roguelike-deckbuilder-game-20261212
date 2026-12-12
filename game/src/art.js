@@ -17,7 +17,7 @@ export function icon(g,name,x,y,s,color){
   else if(name==='twin'){ g.save(); g.translate(-0.2*s,0); icon(g,'sword',0,0,s*0.85,color); g.restore(); g.save(); g.translate(0.24*s,0); g.scale(-1,1); icon(g,'sword',0,0,s*0.85,color); g.restore(); }
   else if(name==='anchor'){ g.beginPath(); g.arc(0,-0.4*s,0.16*s,0,7); g.stroke(); g.beginPath(); g.moveTo(0,-0.24*s); g.lineTo(0,0.5*s); g.moveTo(-0.4*s,-0.05*s); g.lineTo(0.4*s,-0.05*s); g.moveTo(-0.48*s,0.12*s); g.quadraticCurveTo(-0.45*s,0.55*s,0,0.55*s); g.quadraticCurveTo(0.45*s,0.55*s,0.48*s,0.12*s); g.stroke(); }
   else if(name==='key'){ g.beginPath(); g.arc(-0.25*s,-0.2*s,0.28*s,0,7); g.stroke(); g.beginPath(); g.moveTo(-0.05*s,0); g.lineTo(0.48*s,0.48*s); g.moveTo(0.3*s,0.3*s); g.lineTo(0.5*s,0.18*s); g.moveTo(0.42*s,0.42*s); g.lineTo(0.6*s,0.3*s); g.stroke(); }
-  else if(name==='coin'){ g.beginPath(); g.arc(0,0,0.48*s,0,7); g.fill(); g.fillStyle='rgba(0,0,0,.45)'; g.font=`900 ${Math.max(30,s*0.8)}px system-ui`; g.textAlign='center'; g.textBaseline='middle'; g.fillText('$',0,2); }
+  else if(name==='coin'){ g.beginPath(); g.arc(0,0,0.48*s,0,7); g.fill(); g.strokeStyle='rgba(0,0,0,.45)'; g.lineWidth=Math.max(3,s*0.09); g.beginPath(); g.arc(0,0,0.3*s,0,7); g.stroke(); }
   else if(name==='skull'){ g.beginPath(); g.arc(0,-0.08*s,0.42*s,0,7); g.fill(); g.fillRect(-0.24*s,0.22*s,0.48*s,0.3*s); g.fillStyle='#141824'; g.beginPath(); g.arc(-0.17*s,-0.1*s,0.11*s,0,7); g.arc(0.17*s,-0.1*s,0.11*s,0,7); g.fill(); }
   else if(name==='crown'){ P([[-0.52,0.4],[-0.52,-0.3],[-0.24,0.02],[0,-0.48],[0.24,0.02],[0.52,-0.3],[0.52,0.4]]); }
   else { g.beginPath(); g.arc(0,0,0.4*s,0,7); g.fill(); }
@@ -31,13 +31,13 @@ export function background(g,W,H,mood=0){
   const cols=['#e07b39','#2fbfa5','#f2b134','#d6455a','#7c4dff','#4da3ff','#7CFC98'];
   for(let side=0;side<2;side++) for(let shelf=0;shelf<3;shelf++){
     const x=side?W-190:14, y=86+shelf*112;
-    g.fillStyle='rgba(10,14,26,.72)'; rr(g,x,y,176,102,10); g.fill();
+    g.fillStyle='rgba(10,14,26,.55)'; rr(g,x,y,176,102,10); g.fill();
     for(let i=0;i<9;i++){ g.fillStyle=cols[(i+shelf*3+side)%cols.length];
-      g.globalAlpha=0.82; rr(g,x+12+i*18,y+14+((i*7)%9),13,72-((i*5)%14),3); g.fill(); }
+      g.globalAlpha=0.38; rr(g,x+12+i*18,y+14+((i*7)%9),13,72-((i*5)%14),3); g.fill(); }
     g.globalAlpha=1; g.fillStyle='#5b3a22'; g.fillRect(x,y+92,176,10);
   }
   // great clock arch centre
-  g.strokeStyle='rgba(242,177,52,.75)'; g.lineWidth=10;
+  g.strokeStyle='rgba(242,177,52,.4)'; g.lineWidth=7;
   g.beginPath(); g.arc(W/2,238,168,Math.PI,0); g.stroke();
   g.strokeStyle='rgba(110,231,255,.4)'; g.lineWidth=4;
   g.beginPath(); g.arc(W/2,238,140,Math.PI,0); g.stroke();
@@ -50,7 +50,7 @@ export function background(g,W,H,mood=0){
   for(let i=0;i<9;i++){ g.beginPath(); g.moveTo(60+i*140,462+(i%3)*16);
     g.quadraticCurveTo(120+i*140,452+(i%3)*16,190+i*140,462+(i%3)*16); g.stroke(); }
   // hanging lanterns
-  for(const [x,y] of [[330,96],[950,96],[640,74]]){
+  for(const [x,y] of [[330,96],[950,96]]){
     g.strokeStyle='#0a0e1a'; g.lineWidth=4; g.beginPath(); g.moveTo(x,58); g.lineTo(x,y); g.stroke();
     const rg=g.createRadialGradient(x,y+22,4,x,y+22,64);
     rg.addColorStop(0,'rgba(255,210,63,.9)'); rg.addColorStop(1,'rgba(255,210,63,0)');
@@ -105,7 +105,7 @@ export function creature(g,e,x,y,s=1){
     g.fillStyle='#fff'; g.beginPath(); g.ellipse(0,-8,58,38,0,0,7); g.fill();
     g.fillStyle='#d6455a'; g.beginPath(); g.arc(0,-8,24,0,7); g.fill();
     g.fillStyle='#141824'; g.beginPath(); g.arc(0,-8,11,0,7); g.fill();
-    icon(g,'crown',0,-140,64,'#ffd23f');
+    icon(g,'crown',0,-128,48,'#ffd23f');
     g.strokeStyle='#5b3a22'; g.lineWidth=22; g.lineCap='round';
     g.beginPath(); g.moveTo(-104,-30); g.quadraticCurveTo(-150,20,-128,72); g.stroke();
     g.beginPath(); g.moveTo(104,-30); g.quadraticCurveTo(150,20,128,72); g.stroke();

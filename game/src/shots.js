@@ -20,8 +20,8 @@ export function applyShot(s, name){
     s.hand=[{id:'detonate',uid:201,up:1},{id:'slam',uid:205,up:1},{id:'guard',uid:3,up:0},
       {id:'surge',uid:10,up:0},{id:'meteor',uid:202,up:0}];
     s.draw=s.deck.slice(0,7); s.discard=s.deck.slice(0,5); s.exhaust=s.deck.slice(0,2);
-    floater(s,640,362,'-24','#ffd23f',56); floater(s,330,252,'+14','#6ee7ff',48);
-    floater(s,822,214,'BURN 4','#ff8c42',36);
+    floater(s,640,404,'-24','#ffd23f',60); floater(s,330,300,'+14','#6ee7ff',56);
+    floater(s,856,300,'BURN 4','#ff8c42',54);
   } else if(name==='reward'){
     s.floor=4; s.hp=59; s.gold=214; s.lastGold=70; s.screen='reward';
     s.relics=[RELICS[0],RELICS[2],RELICS[3]];

@@ -5,7 +5,7 @@ import { spawn, nextIntent } from './enemies.js';
 import { shuffle } from './state.js';
 import { sfx } from './audio.js';
 
-export function floater(s,x,y,text,color,big=44){ s.floaters.push({x,y,text,color,big,born:performance.now()}); }
+export function floater(s,x,y,text,color,big=54){ s.floaters.push({x,y,text,color,big,born:performance.now()}); }
 export function enterRoom(s, room){
   s.room = room; s.floor = room.floor;
   if(room.type==='shop'){ s.screen='shop'; s.stats.shops++;
@@ -27,7 +27,7 @@ export function startCombat(s, room){
   s.enemies.forEach(nextIntent); s.target=0;
   s.draw = shuffle(s.deck.map(c=>({...c})), s.rng);
   s.hand=[]; s.discard=[]; s.exhaust=[];
-  drawCards(s,5); s.msg = room.type==='boss' ? 'THE INDEX WAKES' : 'YOUR TURN';
+  drawCards(s,5); s.msg = room.type==='boss' ? 'INDEX WAKES' : 'YOUR TURN';
 }
 export function drawCards(s,n){
   for(let i=0;i<n;i++){
@@ -40,9 +40,9 @@ function hurtEnemy(s,e,dmg,x,y){
   if(e.vuln>0) d = Math.round(d*1.5);
   const blocked = Math.min(e.block,d); e.block-=blocked; d-=blocked;
   e.hp-=d; s.stats.dealt+=d; s.combo++;
-  floater(s,x,y,'-'+d,'#ffd23f',52); sfx.hit();
+  floater(s,x,y,'-'+d,'#ffd23f',58); sfx.hit();
   if(d>=16) s.shake=8;
-  if(e.hp<=0){ e.hp=0; s.stats.kills++; floater(s,x,y-56,'DOWN','#7CFC98',40); }
+  if(e.hp<=0){ e.hp=0; s.stats.kills++; floater(s,x,y-56,'DOWN','#7CFC98',46); }
 }
 export function playCard(s, idx){
   const c = s.hand[idx]; if(!c) return false;
@@ -61,17 +61,17 @@ export function playCard(s, idx){
   } else if(def.kind==='twin'){ hurtEnemy(s,e,v,ex,ey); if(e.hp>0) hurtEnemy(s,e,v,ex+40,ey+30); }
   else if(def.kind==='all'){ s.enemies.forEach((en,i)=>{ if(en.hp>0){ hurtEnemy(s,en,v,i?1000:640,ey); en.burn+=def.bonus[1]; } }); }
   else if(def.kind==='mark'){ e.mark+=v + (s.relics.some(r=>r.id==='lens')?2:0); e.vuln+=def.bonus[1];
-    floater(s,ex,ey,'MARK '+e.mark,'#6ee7ff',40); sfx.card(); }
+    floater(s,ex,ey,'MARK '+e.mark,'#6ee7ff',54); sfx.card(); }
   else if(def.kind==='burst'){ const d=v + def.bonus[1]*e.mark; e.mark=0; hurtEnemy(s,e,d,ex,ey); }
   else if(def.kind==='slam'){ hurtEnemy(s,e,v+s.block,ex,ey); }
-  else if(def.kind==='def'){ s.block+=v+s.dex; floater(s,200,250,'+'+(v+s.dex),'#6ee7ff',48); sfx.block();
+  else if(def.kind==='def'){ s.block+=v+s.dex; floater(s,200,250,'+'+(v+s.dex),'#6ee7ff',56); sfx.block();
     if(def.bonus[0]==='draw') drawCards(s,def.bonus[1]);
     if(def.bonus[0]==='dex') s.dex+=def.bonus[1];
     if(def.bonus[0]==='hit') hurtEnemy(s,e,def.bonus[1],ex,ey); }
-  else if(def.kind==='surge'){ s.energy+=v; drawCards(s,def.bonus[1]); floater(s,200,250,'+'+v+' ⚡','#ffd23f',44); sfx.card(); }
-  else if(def.kind==='rally'){ drawCards(s,v); s.str+=def.bonus[1]; floater(s,200,250,'STR+1','#ffb3c1',40); sfx.card(); }
+  else if(def.kind==='surge'){ s.energy+=v; drawCards(s,def.bonus[1]); floater(s,200,250,'+'+v+' ⚡','#ffd23f',54); sfx.card(); }
+  else if(def.kind==='rally'){ drawCards(s,v); s.str+=def.bonus[1]; floater(s,200,250,'STR+1','#ffb3c1',54); sfx.card(); }
   else if(def.kind==='mend'){ s.hp=Math.min(s.maxHp,s.hp+v); s.block+=def.bonus[1];
-    floater(s,200,250,'+'+v+' HP','#7CFC98',44); sfx.block(); }
+    floater(s,200,250,'+'+v+' HP','#7CFC98',54); sfx.block(); }
   if(def.kind==='surge'||def.kind==='rally') s.exhaust.push(c); else s.discard.push(c);
   if(s.enemies.every(en=>en.hp<=0)) winCombat(s);
   return true;
@@ -85,7 +85,7 @@ export function endTurn(s){
     const it = e.intent;
     if(it.type==='atk'){ let d = it.val; if(e.weak>0) d=Math.round(d*0.75);
       const blocked=Math.min(s.block,d); s.block-=blocked; d-=blocked;
-      s.hp-=d; s.stats.taken+=d; floater(s,200,210,'-'+d,'#ff6b6b',50); sfx.hurt(); if(d>0) s.shake=6; }
+      s.hp-=d; s.stats.taken+=d; floater(s,200,210,'-'+d,'#ff6b6b',56); sfx.hurt(); if(d>0) s.shake=6; }
     else if(it.type==='def'){ e.block+=it.val; }
     else if(it.type==='buff'){ e.str+=it.val; }
     else if(it.type==='weak'){ s.str=Math.max(0,s.str-1); }

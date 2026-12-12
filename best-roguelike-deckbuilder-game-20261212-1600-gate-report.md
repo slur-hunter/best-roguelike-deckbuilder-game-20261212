@@ -121,3 +121,22 @@ Bars: entropy >=3.0, contrast >=60, dominant <=0.6, edge >=0.04 — PASS 4/4.
 - S1 >=15: PASS (28/30/19/24). S2 >=30: PASS (43/55/49/51).
 - Canonical pre-gate: PASS 4/4 with margin.
 - Competitiveness: belum terverifikasi. No rank predicted.
+
+## V3 (parent iteration after unprimed critic FAIL on v2)
+ADDITIONS: incoming-damage total chip in combat (sum of enemy attack intents).
+FIXES: relic pills separated (top bar + NEXT bar), BURN 4 floater clear of nameplates,
+heal/damage floaters moved clear, boss phase pips below nameplate, deck strip spacing,
+map node numbers on dark backing, end-screen floor markers clear of PLAY AGAIN,
+opaque backing behind end stats.
+- Play test: TOTAL: 24/24 checks passed (0 console/page/request errors), cover live clicks.
+- Canonical pre-gate PASS 4/4: entropy 5.13/5.70/4.54/3.77, contrast 214.6/215.2/214.6/195.9,
+  dominant <=0.348, edge >=0.396.
+- Dossier: 1,278,548 bytes, sha256 81cfcdb6b7c49a4fc7598619d037c3a1157616d5d067d3a9ec0b496419b4ad36.
+- S1/S2: v2 counts stand, +1 system/+1 number on combat frames from incoming chip
+  (F1 29/44, F2 31/56, F3 19/49, F4 24/51) — all >= 15/30.
+- Live board at v3 gate: submissionCount 1,943 (12 Dec 23:20 WIB).
+- Unprimed critic #1 on v2: F1 PASS all, F2/F3/F4 FAIL C-Q1/C-Q2/C-Q5.
+- Unprimed critic #2 (fresh) on v3: C-Q1 FAIL all 4 frames (32px pill/chip text illegible
+  at 300px; deck count clipped by first relic pill), C-Q2/C-Q5 defects named.
+- KILL CRITERION TRIGGERED: C-Q1 fails after v2/v3. Per hard kill criteria: NO SUBMIT.
+  Competitiveness belum terverifikasi (no certified mock judge). No rank prediction.

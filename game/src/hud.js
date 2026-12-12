@@ -43,10 +43,10 @@ export function topBar(s,g,W){
   g.fillStyle='#4da3ff'; rr(g,768,10,34,42,5); g.fill();
   g.strokeStyle='#fff'; g.lineWidth=3; rr(g,768,10,34,42,5); g.stroke();
   text(g,String(s.deck.length),812,31,36,'#fff','left',900);
-  s.relics.slice(0,4).forEach((r,i)=>{ const x=856+i*102;
-    panel(g,x,7,92,47,'rgba(42,28,64,.95)','rgba(242,177,52,.8)');
-    icon(g,r.icon,x+22,30,38,'#ffd23f');
-    text(g,'+'+r.val,x+42,31,34,'#fff','left',900); });
+  s.relics.slice(0,4).forEach((r,i)=>{ const x=848+i*104;
+    panel(g,x,7,98,47,'rgba(42,28,64,.95)','rgba(242,177,52,.8)');
+    icon(g,r.icon,x+20,30,36,'#ffd23f');
+    text(g,'+'+r.val,x+38,31,32,'#fff','left',900); });
 }
 export function floaters(s,g){
   const now=performance.now();

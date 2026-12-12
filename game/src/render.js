@@ -62,6 +62,9 @@ function combat(s,g){
   const hoverCard=s.hover>=0&&s.hand[s.hover]?CARDS[s.hand[s.hover].id]:null;
   text(g,hoverCard?hoverCard.name+': '+hoverCard.text:s.msg,350,104,34,'#ffd23f','center',900);
   chip(g,'burst','x'+s.combo,1152,76,'#ff8fab',112);
+  const incoming=s.enemies.filter(e=>e.hp>0&&e.intent&&e.intent.type==='atk')
+    .reduce((a,e)=>a+e.intent.val,0);
+  chip(g,'sword',incoming,16,140,'#ff6b6b',112); // incoming damage total: plan block vs it
   // keeper
   keeper(g,205,292,1.02);
   text(g,'KEEPER',205,156,34,'#fff','center',900);
@@ -82,8 +85,8 @@ function combat(s,g){
     text(g,e.name,x,167,34,'#fff','center',900);
     if(e.shape==='index'){ // boss phase pips: one per third of HP
       for(let i=0;i<3;i++){ g.fillStyle=e.hp>e.max*(i+1)/3?'#ffd23f':'#3a4666';
-        g.beginPath(); g.arc(x-44+i*44,206,15,0,7); g.fill();
-        text(g,String(i+1),x-44+i*44,207,34,'#14202e','center',900); } }
+        g.beginPath(); g.arc(x-44+i*44,224,15,0,7); g.fill();
+        text(g,String(i+1),x-44+i*44,225,34,'#14202e','center',900); } }
     hpBar(g,x-125,392,250,Math.max(0,e.hp),e.max,'#ff6b6b');
     statusChips(g,e,x,442);
     s.hits.push({x:x-120,y:150,w:240,h:250,fn:()=>{s.target=i;},id:'enemy:'+e.name});
@@ -129,7 +132,8 @@ function mapNodes(s,g,x0,yTop,dx,dy,clickable,R=32){
     g.strokeStyle=next?'#fff':'rgba(255,255,255,.5)'; g.lineWidth=next?6:3;
     g.beginPath(); g.arc(x,y,node.type==='boss'?R+8:R,0,7); g.stroke();
     icon(g,ROOM_ICON[node.type],x,y,R*1.35,node.done||next?'#14202e':'#ffd23f');
-    text(g,String(node.floor),x+46,y,34,'#fff','left',900);
+    g.fillStyle='rgba(9,12,24,.92)'; g.beginPath(); g.arc(x+52,y,19,0,7); g.fill();
+    text(g,String(node.floor),x+52,y+1,34,'#fff','center',900);
     if(clickable&&next) s.hits.push({x:x-38,y:y-38,w:76,h:76,
       fn:()=>s.onRoom&&s.onRoom(node),id:'room:'+node.type+node.floor});
   });
@@ -144,9 +148,9 @@ function deckStrip(s,g,x,y){
   const ids=Object.keys(counts).slice(0,6);
   ids.forEach((id,i)=>{ const cx=x+i*208;
     panel(g,cx,y,200,58,'rgba(13,18,34,.92)','rgba(255,255,255,.4)');
-    icon(g,CARDS[id].icon,cx+28,y+29,40,KIND_COLOR[CARDS[id].kind]);
-    text(g,CARDS[id].name,cx+50,y+30,30,'#fff','left',900);
-    text(g,'x'+counts[id],cx+178,y+30,34,'#ffd23f','center',900); });
+    icon(g,CARDS[id].icon,cx+24,y+29,36,KIND_COLOR[CARDS[id].kind]);
+    text(g,CARDS[id].name,cx+46,y+30,30,'#fff','left',900);
+    text(g,'x'+counts[id],cx+180,y+30,34,'#ffd23f','center',900); });
 }
 function mapScreen(s,g){
   background(g,W,H,0);
@@ -180,9 +184,9 @@ function rewardScreen(s,g){
   const nextRow=s.map[Math.min(8,s.floor)]||[];
   panel(g,560,564,690,64,'rgba(13,18,34,.92)','rgba(242,177,52,.7)');
   text(g,'NEXT '+(s.floor+1)+' '+nextRow.map(n=>ROOM_NAME[n.type]).join('/'),582,597,34,'#6ee7ff','left',900);
-  s.relics.slice(0,3).forEach((r,i)=>{ const x=962+i*94;
-    panel(g,x,572,86,50,'rgba(42,28,64,.95)','rgba(242,177,52,.8)');
-    icon(g,r.icon,x+21,597,38,'#ffd23f'); text(g,'+'+r.val,x+41,598,34,'#fff','left',900); });
+  s.relics.slice(0,3).forEach((r,i)=>{ const x=954+i*96;
+    panel(g,x,572,90,50,'rgba(42,28,64,.95)','rgba(242,177,52,.8)');
+    icon(g,r.icon,x+19,597,36,'#ffd23f'); text(g,'+'+r.val,x+36,598,32,'#fff','left',900); });
   chip(g,'coin',s.gold,580,492,'#ffd23f',140);
   chip(g,'heart',s.hp,740,492,'#ff6b6b',140);
   deckStrip(s,g,20,640);
@@ -216,6 +220,7 @@ function eventScreen(s,g){
 function endScreen(s,g){
   background(g,W,H,s.over==='victory'?0:1);
   const win=s.over==='victory';
+  panel(g,20,76,776,478,'rgba(10,16,30,.96)','rgba(255,210,63,.35)');
   panel(g,28,84,760,84,win?'rgba(20,60,36,.94)':'rgba(60,14,24,.94)');
   text(g,win?'★ ARCHIVE SAVED ★':'THE FLOOD WINS',408,127,46,win?'#7CFC98':'#ff6b6b','center',900);
   const st=s.stats;
@@ -235,7 +240,7 @@ function endScreen(s,g){
     text(g,CARDS[id].name,892,y,31,'#fff','left',900);
     text(g,String(CARDS[id].val),1130,y,36,'#6ee7ff','center',900);
     text(g,'x'+counts[id],1204,y,36,'#ffd23f','center',900); });
-  for(let i=0;i<9;i++){ const x=64+i*42;
+  for(let i=0;i<9;i++){ const x=54+i*40;
     g.fillStyle=i<s.floor?'#7CFC98':'#3a4666'; g.beginPath(); g.arc(x,628,17,0,7); g.fill();
     text(g,String(i+1),x,629,34,'#14202e','center',900); }
   button(s,g,'PLAY AGAIN',420,592,360,72,()=>s.onRestart&&s.onRestart(),'#e07b39',40);
